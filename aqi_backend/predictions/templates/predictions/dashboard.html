@@ -1,0 +1,101 @@
+{% verbatim %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f7">
+<title>AirScope - air quality, compared</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--line:#e8e8ed;--blue:#2f6bff;--soft:#eaf1fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:12px 36px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.orb{display:block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8fb4ff,#2f6bff 55%,#ff8a5c)}
+nav{display:flex;gap:22px;flex:1}nav button{background:none;border:0;padding:14px 0;font:inherit;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}nav button.on{color:var(--ink);border-color:var(--ink)}
+#q{width:230px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+main{max-width:1240px;margin:0 auto;padding:36px}h1{font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;margin:0 0 6px;line-height:1.05}.sub{color:var(--mut);font-size:19px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}h2{font-size:17px;margin:0 0 14px}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:2fr 1fr}.g21{grid-template-columns:1fr 1fr}
+.kpi span{color:var(--mut);font-size:13px}.kpi b{display:block;font-size:40px;letter-spacing:-.03em;margin:4px 0 0}.kpi small{color:var(--mut)}
+.tiles{display:flex;gap:12px;overflow-x:auto;padding:4px 0 18px}.tile{flex:0 0 150px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;font:inherit;transition:.2s}
+.tile:hover{transform:translateY(-2px)}.tile.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}.tile i{display:block;width:9px;height:9px;border-radius:50%;margin-bottom:12px}.tile b{display:block;font-size:30px;letter-spacing:-.02em}.tile small{color:var(--mut);font-size:12px}
+.ch{height:300px;position:relative}.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:10px;font-size:14px}.row em{font-style:normal;color:var(--mut)}.bar{grid-column:1/3;height:6px;background:#eef1f6;border-radius:6px}.bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:12px}.leg i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chip{padding:7px 15px;border:1px solid var(--line);background:#fff;border-radius:99px;cursor:pointer;font:inherit}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.srow{display:grid;grid-template-columns:90px 1fr;align-items:center;margin-bottom:12px}.stack{display:flex;height:22px;border-radius:8px;overflow:hidden}.stack i{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:500}
+.heat{display:grid;grid-template-columns:90px repeat(12,1fr);gap:4px;font-size:12px}.heat div{padding:9px 0;text-align:center;border-radius:8px}.heat .h{color:var(--mut);padding:2px}.heat .l{text-align:left;padding:9px 0;font-size:13px}
+.note{background:#fff7e6;border:1px solid #ffe2a8;border-radius:14px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.sl{display:grid;grid-template-columns:130px 1fr 46px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}input[type=range]{width:100%;accent-color:var(--blue)}
+.res{font-size:54px;font-weight:700;letter-spacing:-.03em}.pill{display:inline-block;padding:3px 11px;border-radius:99px;color:#fff;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.steps .card{padding:16px}.steps b{color:var(--blue)}ul{padding-left:18px;margin:0}li{margin-bottom:6px}
+section{display:none}section.on{display:block}@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2,.g21,.steps{grid-template-columns:1fr}main{padding:18px 14px}.top{padding:6px 14px;gap:14px}nav{overflow-x:auto;gap:16px}nav button{white-space:nowrap}#q{display:none}.ch{height:240px}.card{padding:16px;border-radius:18px}.kpi b{font-size:30px}.sl{grid-template-columns:100px 1fr 38px}.tile{flex-basis:128px}input[type=range]{height:28px}.sub{font-size:16px}}
+</style></head><body>
+<div class="top"><a href="/" class="orb" title="Home"></a><nav id="nav"></nav><input id="q" placeholder="Search a city  (Cmd+K)"></div>
+<main>
+<section id="t_overview"><h1>Air quality, compared.</h1><p class="sub">PM2.5 from one monitoring station in each of nine cities, 2018 to 2023.</p>
+<div class="grid g4" id="kpis"></div><br><div class="tiles" id="tiles"></div>
+<div class="grid g2"><div class="card"><h2>Average daily PM2.5 by city (µg/m³)</h2><div class="ch"><canvas id="c_bar"></canvas></div></div>
+<div class="card"><h2>Ranking</h2><div id="rank"></div><div class="leg" id="legend"></div></div></div><br><div class="card" id="detail"></div></section>
+
+<section id="t_compare"><h1>Compare cities.</h1><p class="sub">Pick up to four. Everything below updates.</p><div class="chips" id="ch_cmp"></div>
+<div class="grid g21"><div class="card"><h2>Monthly average PM2.5</h2><div class="ch"><canvas id="c_trend"></canvas></div></div><div class="card"><h2>Average by hour of day</h2><div class="ch"><canvas id="c_hour"></canvas></div></div></div><br>
+<div class="grid g21"><div class="card"><h2>Share of days in each AQI category</h2><div id="cats"></div><div class="leg" id="legend2"></div></div><div class="card"><h2>Side by side</h2><table id="tbl"></table></div></div></section>
+
+<section id="t_trends"><h1>Trends and seasons.</h1><p class="sub">When each city is at its worst, and how that changes year to year.</p><div class="chips" id="ch_tr"></div><div class="chips" id="yrs"></div>
+<div class="card"><h2>Monthly average PM2.5</h2><div class="ch" style="height:340px"><canvas id="c_trend2"></canvas></div></div><br>
+<div class="card"><h2>Seasonality, average by calendar month</h2><div style="overflow-x:auto"><div class="heat" id="heat" style="min-width:560px"></div></div><p class="sub" style="font-size:13px;margin:12px 0 0">Each row is shaded against its own peak month.</p></div></section>
+
+<section id="t_patterns"><h1>Daily patterns.</h1><p class="sub">Average PM2.5 across the hours of the day.</p><div class="note" id="tznote"></div><div class="chips" id="ch_pt"></div>
+<div class="card"><div class="ch" style="height:360px"><canvas id="c_hour2"></canvas></div></div></section>
+
+<section id="t_forecast"><h1>Forecast.</h1><p class="sub">Predicting the next reading, tested on the most recent 20% of each city's data.</p><div class="chips" id="ch_fc"></div>
+<div class="grid g4" id="fkpi"></div><br>
+<div class="grid g2"><div class="card"><h2>Actual vs predicted (last 300 test readings)</h2><div class="ch"><canvas id="c_fc"></canvas></div></div>
+<div class="card"><h2>Try a forecast</h2><div id="sl"></div><div class="res" id="res">-</div><div id="resc"></div></div></div></section>
+
+<section id="t_about"><h1>How it works.</h1><p class="sub">From open data to this page.</p>
+<div class="steps"><div class="card"><b>1</b><h2>Collect</h2>Hourly readings from the OpenAQ archive, 12 stations, 2018 to 2023.</div><div class="card"><b>2</b><h2>Clean</h2>PySpark removes missing-data codes and impossible values.</div><div class="card"><b>3</b><h2>Features</h2>Hourly PM2.5 per city with lags, rolling mean and calendar fields.</div><div class="card"><b>4</b><h2>Model</h2>Linear Regression in Spark MLlib, exported as JSON.</div><div class="card"><b>5</b><h2>Serve</h2>Django API and this dashboard.</div></div><br>
+<div class="grid g21"><div class="card"><h2>Data quality</h2><ul><li>6,057 negative readings removed; 4,161 were the -999 missing-data code.</li><li>276 PM2.5 readings of 1,000 or more removed; 273 were an identical 1985.0 in Delhi.</li><li>Values are single-station readings, not city-wide averages.</li><li>Madrid, Paris and Panevezys do not report PM2.5.</li></ul></div>
+<div class="card"><h2>Known limits</h2><ul><li>The model is only slightly better than predicting that the next reading equals the current one.</li><li>Lags count readings, not exact hours, because stations have gaps.</li><li>Hours of day may be in India time until the timezone fix is re-run.</li><li>Historical archives only, not a live feed.</li></ul></div></div></section>
+</main>
+<script>
+const TZ_FIXED=false;
+const CATS=[[12,"Good","#34c759"],[35.4,"Moderate","#ffcc00"],[55.4,"Unhealthy for sensitive groups","#ff9500"],[150.4,"Unhealthy","#ff3b30"],[250.4,"Very unhealthy","#af52de"],[1e9,"Hazardous","#7d2d3b"]];
+const cat=v=>CATS.find(c=>v<=c[0]);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],J=u=>fetch(u).then(r=>r.json());
+const PAL=["#2f6bff","#ff9500","#34c759","#af52de"],TABS=[["overview","Overview"],["compare","Compare"],["trends","Trends"],["patterns","Patterns"],["forecast","Forecast"],["about","How it works"]];
+const S={tab:"overview",city:"Delhi",sel:["Delhi","Warsaw"],yr:"all"},D={},CH={};
+const mk=(id,cfg)=>{CH[id]&&CH[id].destroy();cfg.options=Object.assign({animation:{duration:350},maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8,usePointStyle:true}}}},cfg.options||{});CH[id]=new Chart(id,cfg)};
+const lines=(id,labels,names,src,x)=>mk(id,{type:"line",data:{labels,datasets:names.map((c,i)=>({label:c,data:src[c],borderColor:PAL[i],backgroundColor:PAL[i],pointRadius:0,borderWidth:2,tension:.3,spanGaps:true}))},options:{scales:{x:Object.assign({grid:{display:false}},x||{}),y:{grid:{color:"#eee"}}}}});
+function chips(el,multi){$(el).innerHTML=D.cities.map(x=>{const on=multi?S.sel.includes(x.city):S.city==x.city;return `<button class="chip ${on?"on":""}" data-c="${x.city}">${x.city}</button>`}).join("");
+ $$(el+" .chip").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(multi){S.sel=S.sel.includes(c)?S.sel.filter(v=>v!=c):[...S.sel,c].slice(-4);if(!S.sel.length)S.sel=[c]}else S.city=c;render()})}
+function overview(){const c=D.cities,t=c[0],l=c[c.length-1],e=D.eval,g=((1-e.model.rmse/e.baseline.rmse)*100).toFixed(1);
+ $("#kpis").innerHTML=[["Cities tracked",c.length,"one station each"],["Highest average",t.mean.toFixed(1),t.city+", µg/m³"],["Lowest average",l.mean.toFixed(1),l.city+", µg/m³"],["Forecast error (RMSE)",e.model.rmse,`baseline ${e.baseline.rmse}, ${g}% better`]].map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
+ $("#tiles").innerHTML=c.map(x=>{const g=cat(x.mean);return `<button class="tile ${x.city==S.city?"on":""}" data-c="${x.city}"><i style="background:${g[2]}"></i><span>${x.city}</span><b>${x.mean.toFixed(1)}</b><small>${g[1]}</small></button>`}).join("");
+ $$(".tile").forEach(b=>b.onclick=()=>{S.city=b.dataset.c;render()});
+ mk("c_bar",{type:"bar",data:{labels:c.map(x=>x.city),datasets:[{data:c.map(x=>x.mean),backgroundColor:c.map(x=>x.city==S.city?"#2f6bff":"#cfe0f7"),borderRadius:12,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{grid:{color:"#eee"}}},onClick:(ev,a)=>{if(a.length){S.city=c[a[0].index].city;render()}}}});
+ $("#rank").innerHTML=c.map(x=>`<div class="row"><span>${x.city}</span><em>${x.mean.toFixed(1)}</em><div class="bar"><i style="width:${x.mean/t.mean*100}%"></i></div></div>`).join("");
+ $("#legend").innerHTML=$("#legend2").innerHTML=CATS.map(g=>`<span><i class="dot" style="background:${g[2]}"></i>${g[1]}</span>`).join("");
+ const d=c.find(x=>x.city==S.city),g2=cat(d.mean),r=D.cats[d.city];
+ $("#detail").innerHTML=`<h2>${d.city}</h2><p style="margin:0">Average daily PM2.5 is <b>${d.mean.toFixed(1)} µg/m³</b> over ${d.days} days of data, which sits in the <span class="pill" style="background:${g2[2]}">${g2[1]}</span> band. ${r[0]}% of its days were Good.</p>`}
+function compare(){chips("#ch_cmp",true);lines("c_trend",D.trend.months,S.sel,D.trend.series,{ticks:{maxTicksLimit:8}});lines("c_hour",D.hourly.hours,S.sel,D.hourly.series);
+ $("#cats").innerHTML=S.sel.map(c=>`<div class="srow"><span>${c}</span><div class="stack">${CATS.map((g,i)=>D.cats[c][i]>0?`<i style="width:${D.cats[c][i]}%;background:${g[2]}" title="${g[1]}: ${D.cats[c][i]}%"></i>`:"").join("")}</div></div>`).join("");
+ $("#tbl").innerHTML="<tr><th>City</th><th>Avg</th><th>Days</th><th>Good days</th></tr>"+S.sel.map(c=>{const x=D.cities.find(v=>v.city==c);return `<tr><td>${c}</td><td>${x.mean.toFixed(1)}</td><td>${x.days}</td><td>${D.cats[c][0]}%</td></tr>`}).join("")}
+function trends(){chips("#ch_tr",true);$("#yrs").innerHTML=["all",2018,2019,2020,2021,2022,2023].map(y=>`<button class="chip ${S.yr==y?"on":""}" data-y="${y}">${y=="all"?"All years":y}</button>`).join("");
+ $$("#yrs .chip").forEach(b=>b.onclick=()=>{S.yr=b.dataset.y;render()});
+ const ix=D.trend.months.map((m,i)=>S.yr=="all"||m.startsWith(S.yr)?i:-1).filter(i=>i>=0),s={};S.sel.forEach(c=>s[c]=ix.map(i=>D.trend.series[c][i]));
+ lines("c_trend2",ix.map(i=>D.trend.months[i]),S.sel,s,{ticks:{maxTicksLimit:12}});
+ const M=["J","F","M","A","M","J","J","A","S","O","N","D"];let h='<div></div>'+M.map(m=>`<div class="h">${m}</div>`).join("");
+ D.cities.forEach(x=>{const v=D.seas.series[x.city],mx=Math.max(...v.filter(a=>a!=null));h+=`<div class="l">${x.city}</div>`+v.map(a=>a==null?"<div></div>":`<div style="background:rgba(47,107,255,${(a/mx).toFixed(2)});color:${a/mx>.55?"#fff":"#1d1d1f"}">${Math.round(a)}</div>`).join("")});$("#heat").innerHTML=h}
+function patterns(){chips("#ch_pt",true);$("#tznote").style.display=TZ_FIXED?"none":"block";$("#tznote").textContent="Hours reflect the processing time zone, which is India time for non-Indian cities until the timezone fix is re-run.";lines("c_hour2",D.hourly.hours,S.sel,D.hourly.series)}
+async function forecast(){chips("#ch_fc",false);const e=await J("/api/evaluate/?city="+encodeURIComponent(S.city));
+ $("#fkpi").innerHTML=[["Model RMSE",e.model.rmse],["Baseline RMSE",e.baseline.rmse],["Model MAE",e.model.mae],["Test readings",e.rows]].map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+ mk("c_fc",{type:"line",data:{labels:e.time,datasets:[{label:"Actual",data:e.actual,borderColor:"#1d1d1f",pointRadius:0,borderWidth:1.5},{label:"Predicted",data:e.predicted,borderColor:"#2f6bff",pointRadius:0,borderWidth:1.5}]},options:{scales:{x:{ticks:{maxTicksLimit:6},grid:{display:false}},y:{grid:{color:"#eee"}}}}});
+ if(!$("#sl").innerHTML){const F=[["pm25","Current PM2.5",120,0,500],["pm25_lag_1h","Previous reading",115,0,500],["pm25_lag_24h","24 readings ago",140,0,500],["pm25_rolling_24h_avg","24-reading mean",130,0,500],["hour","Hour",14,0,23],["day_of_week","Weekday (1-7)",3,1,7],["is_weekend","Weekend (0/1)",0,0,1]];
+  $("#sl").innerHTML=F.map(f=>`<div class="sl"><span>${f[1]}</span><input type="range" id="f_${f[0]}" value="${f[2]}" min="${f[3]}" max="${f[4]}"><b id="v_${f[0]}">${f[2]}</b></div>`).join("");
+  $$("#sl input").forEach(i=>i.oninput=()=>{$("#v_"+i.id.slice(2)).textContent=i.value;predict()})}predict()}
+let tm;function predict(){clearTimeout(tm);tm=setTimeout(async()=>{const q=new URLSearchParams({city:S.city});$$("#sl input").forEach(i=>q.set(i.id.slice(2),i.value));
+ const d=await J("/api/predict/?"+q);if(d.error){$("#res").textContent="-";$("#resc").textContent=d.error;return}const v=d.predicted_next_hour_pm25,g=cat(v);
+ $("#res").textContent=v.toFixed(1);$("#resc").innerHTML=`µg/m³ next reading, <span class="pill" style="background:${g[2]}">${g[1]}</span>`},120)}
+function render(){$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==S.tab));$$("section").forEach(s=>s.classList.toggle("on",s.id=="t_"+S.tab));({overview,compare,trends,patterns,forecast,about(){}})[S.tab]()}
+$("#nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");$$("nav button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()});
+$("#q").oninput=e=>{S.tab="overview";render();$$(".tile").forEach(t=>t.style.display=t.dataset.c.toLowerCase().includes(e.target.value.toLowerCase())?"":"none")};
+addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key=="k"){e.preventDefault();$("#q").focus()}});
+Promise.all(["cities","trend","hourly","categories","seasonality","evaluate"].map(n=>J(`/api/${n}/`))).then(r=>{[D.cities,D.trend,D.hourly,D.cats,D.seas,D.eval]=r;if(!D.cities.find(c=>c.city==S.city))S.city=D.cities[0].city;S.sel=S.sel.filter(c=>D.cities.find(x=>x.city==c));if(!S.sel.length)S.sel=[D.cities[0].city];render()});
+</script></body></html>{% endverbatim %}

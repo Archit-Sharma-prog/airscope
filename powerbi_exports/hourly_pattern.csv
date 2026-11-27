@@ -1,0 +1,215 @@
+city,hour,avg_pm25
+Delhi,0,117.83
+Delhi,1,120.42
+Delhi,2,118.89
+Delhi,3,119.23
+Delhi,4,118.95
+Delhi,5,120.22
+Delhi,6,119.03
+Delhi,7,121.45
+Delhi,8,124.3
+Delhi,9,126.02
+Delhi,10,121.91
+Delhi,11,106.25
+Delhi,12,97.69
+Delhi,13,87.43
+Delhi,14,80.45
+Delhi,15,75.06
+Delhi,16,71.56
+Delhi,17,71.59
+Delhi,18,75.32
+Delhi,19,81.66
+Delhi,20,93.96
+Delhi,21,105.61
+Delhi,22,111.87
+Delhi,23,115.52
+Hong Kong,0,14.82
+Hong Kong,1,14.53
+Hong Kong,2,14.48
+Hong Kong,3,14.33
+Hong Kong,4,14.24
+Hong Kong,5,15.03
+Hong Kong,6,15.37
+Hong Kong,7,15.53
+Hong Kong,8,15.5
+Hong Kong,9,15.57
+Hong Kong,10,15.38
+Hong Kong,11,15.08
+Hong Kong,12,15.27
+Hong Kong,13,15.94
+Hong Kong,14,15.99
+Hong Kong,15,16.32
+Hong Kong,16,16.26
+Hong Kong,17,16.8
+Hong Kong,18,17.15
+Hong Kong,19,16.98
+Hong Kong,20,16.28
+Hong Kong,21,16.11
+Hong Kong,22,15.74
+Hong Kong,23,15.25
+London,0,10.49
+London,1,10.98
+London,2,11.08
+London,3,10.89
+London,4,8.86
+London,5,9.84
+London,6,9.53
+London,7,9.44
+London,8,9.37
+London,9,9.21
+London,10,9.24
+London,11,9.37
+London,12,9.89
+London,13,10.18
+London,14,10.15
+London,15,9.69
+London,16,9.36
+London,17,9.82
+London,18,9.59
+London,19,8.86
+London,20,8.53
+London,21,8.78
+London,22,9.19
+London,23,9.66
+Los Angeles,0,15.3
+Los Angeles,1,14.81
+Los Angeles,2,13.83
+Los Angeles,3,12.61
+Los Angeles,4,11.71
+Los Angeles,5,11.0
+Los Angeles,6,10.77
+Los Angeles,7,11.34
+Los Angeles,8,12.18
+Los Angeles,9,13.18
+Los Angeles,10,14.29
+Los Angeles,11,14.47
+Los Angeles,12,14.21
+Los Angeles,13,14.45
+Los Angeles,14,13.99
+Los Angeles,15,13.39
+Los Angeles,16,13.42
+Los Angeles,17,13.41
+Los Angeles,18,13.82
+Los Angeles,19,15.06
+Los Angeles,20,15.82
+Los Angeles,21,16.17
+Los Angeles,22,16.19
+Los Angeles,23,15.82
+Lyon,0,10.53
+Lyon,1,11.48
+Lyon,2,12.0
+Lyon,3,12.05
+Lyon,4,12.45
+Lyon,5,12.41
+Lyon,6,11.74
+Lyon,7,11.48
+Lyon,8,11.37
+Lyon,9,11.04
+Lyon,10,10.88
+Lyon,11,10.98
+Lyon,12,11.45
+Lyon,13,11.94
+Lyon,14,12.3
+Lyon,15,12.19
+Lyon,16,11.53
+Lyon,17,10.77
+Lyon,18,10.15
+Lyon,19,9.73
+Lyon,20,9.29
+Lyon,21,9.1
+Lyon,22,9.22
+Lyon,23,9.67
+New York,0,7.75
+New York,1,7.51
+New York,2,7.48
+New York,3,7.37
+New York,4,7.73
+New York,5,7.91
+New York,6,8.09
+New York,7,8.35
+New York,8,8.51
+New York,9,8.3
+New York,10,8.15
+New York,11,7.91
+New York,12,7.96
+New York,13,7.75
+New York,14,7.91
+New York,15,8.06
+New York,16,8.18
+New York,17,8.29
+New York,18,8.15
+New York,19,8.11
+New York,20,8.18
+New York,21,8.06
+New York,22,7.97
+New York,23,7.9
+Tokyo,0,6.33
+Tokyo,1,7.06
+Tokyo,2,5.93
+Tokyo,3,5.65
+Tokyo,4,8.43
+Tokyo,5,14.26
+Tokyo,6,21.3
+Tokyo,7,25.4
+Tokyo,8,27.93
+Tokyo,9,27.81
+Tokyo,10,26.26
+Tokyo,11,18.82
+Tokyo,12,12.22
+Tokyo,13,8.51
+Tokyo,14,4.4
+Tokyo,15,4.06
+Tokyo,16,5.3
+Tokyo,17,7.63
+Tokyo,18,7.22
+Tokyo,21,9.68
+Tokyo,22,7.57
+Tokyo,23,7.78
+Toronto,0,8.23
+Toronto,1,8.51
+Toronto,2,8.88
+Toronto,3,8.93
+Toronto,4,9.16
+Toronto,5,9.02
+Toronto,6,8.77
+Toronto,7,8.51
+Toronto,8,8.33
+Toronto,9,8.37
+Toronto,10,8.25
+Toronto,11,8.2
+Toronto,12,8.21
+Toronto,13,8.12
+Toronto,14,7.97
+Toronto,15,8.11
+Toronto,16,8.38
+Toronto,17,8.63
+Toronto,18,8.53
+Toronto,19,8.66
+Toronto,20,8.66
+Toronto,21,8.56
+Toronto,22,8.51
+Toronto,23,8.59
+Warsaw,0,21.98
+Warsaw,1,22.67
+Warsaw,2,23.08
+Warsaw,3,23.37
+Warsaw,4,23.16
+Warsaw,5,23.0
+Warsaw,6,22.09
+Warsaw,7,21.79
+Warsaw,8,21.38
+Warsaw,9,21.88
+Warsaw,10,22.25
+Warsaw,11,22.27
+Warsaw,12,22.25
+Warsaw,13,21.53
+Warsaw,14,20.58
+Warsaw,15,19.91
+Warsaw,16,19.12
+Warsaw,17,18.7
+Warsaw,18,18.46
+Warsaw,19,18.72
+Warsaw,20,18.95
+Warsaw,21,19.26
+Warsaw,22,20.14
+Warsaw,23,21.06
